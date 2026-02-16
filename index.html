@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Studio SA - Premium Fitness in South Africa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>FitLife Studio SA</h1>
+                <span class="sa-flag">🇿🇦</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#classes">Our Classes</a></li>
+                <li><a href="#membership">Membership Plans</a></li>
+                <li><a href="#schedule">Weekly Schedule</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="showLoginModal()">Login</button>
+                <button class="btn-signup" onclick="showSignupModal()">Join Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Cape Town Background -->
+    <section id="home" class="hero" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1580060839134-75a5edca2e99?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
+        <div class="hero-content">
+            <h1>Transform Your Life at FitLife Studio SA</h1>
+            <p>South Africa's premier fitness destination with world-class facilities in Cape Town, Johannesburg, and Durban</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Daily Classes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Happy Members</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Expert Trainers</span>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="showSignupModal()">Start Your Journey</button>
+        </div>
+    </section>
+
+    <!-- Our Classes Section with Clear Images -->
+    <section id="classes" class="classes">
+        <div class="section-header">
+            <h2>Our Classes</h2>
+            <p class="section-subtitle">Choose from a variety of expert-led classes designed for all fitness levels</p>
+        </div>
+        
+        <div class="class-filters">
+            <button class="filter-btn active" data-category="all">All Classes</button>
+            <button class="filter-btn" data-category="yoga">Yoga & Pilates</button>
+            <button class="filter-btn" data-category="cardio">Cardio</button>
+            <button class="filter-btn" data-category="strength">Strength Training</button>
+            <button class="filter-btn" data-category="dance">Dance Fitness</button>
+            <button class="filter-btn" data-category="boxing">Boxing & MMA</button>
+        </div>
+
+        <div class="class-grid" id="classGrid">
+            <!-- Classes will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Membership Plans Section with ZAR Pricing -->
+    <section id="membership" class="membership">
+        <div class="section-header">
+            <h2>Membership Plans</h2>
+            <p class="section-subtitle">Choose the perfect plan that fits your lifestyle and budget in South African Rands (ZAR)</p>
+        </div>
+
+        <div class="membership-toggle">
+            <button class="toggle-btn active" data-period="monthly">Monthly Billing</button>
+            <button class="toggle-btn" data-period="yearly">Yearly Billing <span class="save-badge">Save 20%</span></button>
+        </div>
+
+        <div class="membership-grid" id="membershipGrid">
+            <!-- Membership plans will be loaded dynamically with ZAR pricing -->
+        </div>
+
+        <!-- Special SA Plans -->
+        <div class="special-plans">
+            <h3>South African Specials</h3>
+            <div class="special-plans-grid">
+                <div class="special-plan">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Student</h4>
+                    <p class="price-zar">R450/month</p>
+                    <p>15% off with valid student ID</p>
+                    <button class="btn-special" onclick="showStudentPlan()">Learn More</button>
+                </div>
+                <div class="special-plan">
+                    <i class="fas fa-building"></i>
+                    <h4>Corporate</h4>
+                    <p class="price-zar">From R650/month</p>
+                    <p>Group rates for companies (5+ employees)</p>
+                    <button class="btn-special" onclick="showCorporatePlan()">Learn More</button>
+                </div>
+                <div class="special-plan">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>Day Pass</h4>
+                    <p class="price-zar">R180/day</p>
+                    <p>Full day access to all facilities</p>
+                    <button class="btn-special" onclick="showDayPass()">Learn More</button>
+                </div>
+                <div class="special-plan">
+                    <i class="fas fa-users"></i>
+                    <h4>Family</h4>
+                    <p class="price-zar">R1,299/month</p>
+                    <p>2 adults + 2 children</p>
+                    <button class="btn-special" onclick="showFamilyPlan()">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="membership-features">
+            <h3>All Memberships Include:</h3>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>State-of-the-art Equipment</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Expert SA Trainers</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shower"></i>
+                    <span>Luxury Locker Rooms</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-wifi"></i>
+                    <span>Free High-Speed WiFi</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-towel"></i>
+                    <span>Towel Service</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-parking"></i>
+                    <span>Secure Parking</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-water"></i>
+                    <span>Filtered Water Stations</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Fitness Tracking App</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Schedule Section -->
+    <section id="schedule" class="schedule">
+        <div class="section-header">
+            <h2>Weekly Schedule</h2>
+            <p class="section-subtitle">Plan your fitness journey with our diverse weekly class timetable</p>
+        </div>
+
+        <div class="schedule-controls">
+            <div class="schedule-filters">
+                <button class="filter-btn active" data-day="all">All Week</button>
+                <button class="filter-btn" data-day="monday">Mon</button>
+                <button class="filter-btn" data-day="tuesday">Tue</button>
+                <button class="filter-btn" data-day="wednesday">Wed</button>
+                <button class="filter-btn" data-day="thursday">Thu</button>
+                <button class="filter-btn" data-day="friday">Fri</button>
+                <button class="filter-btn" data-day="saturday">Sat</button>
+                <button class="filter-btn" data-day="sunday">Sun</button>
+            </div>
+            
+            <div class="schedule-view">
+                <button class="view-btn active" data-view="grid">
+                    <i class="fas fa-th"></i> Grid
+                </button>
+                <button class="view-btn" data-view="list">
+                    <i class="fas fa-list"></i> List
+                </button>
+            </div>
+        </div>
+
+        <div class="schedule-container" id="scheduleContainer">
+            <!-- Schedule will be loaded dynamically -->
+        </div>
+
+        <div class="schedule-legend">
+            <div class="legend-item">
+                <span class="legend-color high"></span>
+                <span>High Intensity</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color medium"></span>
+                <span>Medium Intensity</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color low"></span>
+                <span>Low Intensity</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section (South Africa) -->
+<section id="locations" class="locations">
+    <div class="section-header">
+        <h2>Our SA Locations</h2>
+        <p class="section-subtitle">Find us in major cities across South Africa</p>
+    </div>
+    <div class="locations-grid">
+        <div class="location-card">
+            <img src="https://images.pexels.com/photos/2339009/pexels-photo-2339009.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cape Town - Table Mountain" loading="lazy">
+            <div class="location-content">
+                <h3>Cape Town <span class="sa-flag">🇿🇦</span></h3>
+                <p class="location-address"><i class="fas fa-map-marker-alt"></i> V&A Waterfront, Cape Town</p>
+                <p class="location-desc">Our flagship studio with stunning views of Table Mountain</p>
+                <div class="location-contact">
+                    <p><i class="fas fa-phone"></i> 021 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> capetown@fitlifestudio.co.za</p>
+                </div>
+                <div class="location-hours">
+                    <p><i class="far fa-clock"></i> Mon-Fri: 5am - 10pm | Sat-Sun: 7am - 6pm</p>
+                </div>
+                <button class="btn-location" onclick="showLocationDetails('Cape Town')">View Details</button>
+            </div>
+        </div>
+        
+        <div class="location-card">
+            <img src="https://images.pexels.com/photos/1033729/pexels-photo-1033729.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Johannesburg - Sandton City" loading="lazy">
+            <div class="location-content">
+                <h3>Johannesburg <span class="sa-flag">🇿🇦</span></h3>
+                <p class="location-address"><i class="fas fa-map-marker-alt"></i> Sandton City, Johannesburg</p>
+                <p class="location-desc">Ultra-modern facility in the heart of Sandton's business district</p>
+                <div class="location-contact">
+                    <p><i class="fas fa-phone"></i> 011 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> joburg@fitlifestudio.co.za</p>
+                </div>
+                <div class="location-hours">
+                    <p><i class="far fa-clock"></i> Mon-Fri: 5am - 11pm | Sat-Sun: 6am - 8pm</p>
+                </div>
+                <button class="btn-location" onclick="showLocationDetails('Johannesburg')">View Details</button>
+            </div>
+        </div>
+        
+        <div class="location-card">
+            <img src="https://images.pexels.com/photos/16140118/pexels-photo-16140118/free-photo-of-aerial-view-of-durban-south-africa.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Durban - Golden Mile" loading="lazy">
+            <div class="location-content">
+                <h3>Durban <span class="sa-flag">🇿🇦</span></h3>
+                <p class="location-address"><i class="fas fa-map-marker-alt"></i> Gateway Theatre, Durban</p>
+                <p class="location-desc">Beachfront studio with ocean views and refreshing sea breeze</p>
+                <div class="location-contact">
+                    <p><i class="fas fa-phone"></i> 031 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> durban@fitlifestudio.co.za</p>
+                </div>
+                <div class="location-hours">
+                    <p><i class="far fa-clock"></i> Mon-Fri: 5am - 9pm | Sat-Sun: 6am - 7pm</p>
+                </div>
+                <button class="btn-location" onclick="showLocationDetails('Durban')">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coming Soon Locations -->
+    <div class="coming-soon">
+        <h3>Coming Soon to These Cities</h3>
+        <div class="coming-soon-grid">
+            <div class="coming-soon-item">
+                <img src="https://images.pexels.com/photos/16140119/pexels-photo-16140119/free-photo-of-pretoria-south-africa.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pretoria" loading="lazy">
+                <span>Pretoria</span>
+                <small>Opening 2026</small>
+            </div>
+            <div class="coming-soon-item">
+                <img src="https://images.pexels.com/photos/16140120/pexels-photo-16140120/free-photo-of-port-elizabeth-south-africa.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Port Elizabeth" loading="lazy">
+                <span>Port Elizabeth</span>
+                <small>Opening 2026</small>
+            </div>
+            <div class="coming-soon-item">
+                <img src="https://images.pexels.com/photos/16140121/pexels-photo-16140121/free-photo-of-bloemfontein-south-africa.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bloemfontein" loading="lazy">
+                <span>Bloemfontein</span>
+                <small>Opening 2026</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to FitLife SA</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Join FitLife SA</h2>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required minlength="8">
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="membershipType">Membership Type</label>
+                    <select id="membershipType" required>
+                        <option value="">Select a membership</option>
+                        <option value="basic">Basic - R599/month</option>
+                        <option value="premium">Premium - R899/month</option>
+                        <option value="elite">Elite - R1,299/month</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <h2>Payment Details (ZAR)</h2>
+            <form id="paymentForm" onsubmit="handlePayment(event)">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" required>
+                </div>
+                <div class="payment-summary">
+                    <h3>Payment Summary</h3>
+                    <p id="paymentAmount"></p>
+                </div>
+                <button type="submit" class="btn-primary">Process Payment (ZAR)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FitLife Studio SA <span class="sa-flag">🇿🇦</span></h3>
+                <p>South Africa's premier fitness destination</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#classes">Classes</a></li>
+                    <li><a href="#membership">Membership</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> 0861 123 456 (SA Toll-free)</p>
+                <p><i class="fas fa-envelope"></i> info@fitlifestudio.co.za</p>
+                <p><i class="fas fa-map-marker-alt"></i> Head Office: Sandton, Johannesburg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FitLife Studio South Africa. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
